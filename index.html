@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export Buyer Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Export Buyer Dashboard</h1>
+      <p>India to US decor buyers (singing bowls &amp; lamps)</p>
+    </div>
+    <button id="scanBtn" type="button">Run Quick Scan</button>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <div class="card"><span>Total Buyers</span><strong id="totalCount">0</strong></div>
+      <div class="card"><span>B2B Buyers</span><strong id="b2bCount">0</strong></div>
+      <div class="card"><span>PDF Sent</span><strong id="sentCount">0</strong></div>
+    </section>
+
+    <section class="panel filters">
+      <select id="productFilter">
+        <option value="All">All Products</option>
+        <option value="Singing Bowls">Singing Bowls</option>
+        <option value="Lamps">Lamps</option>
+      </select>
+
+      <select id="cityFilter">
+        <option value="All">All US Cities</option>
+        <option value="Houston, TX">Houston, TX</option>
+        <option value="Austin, TX">Austin, TX</option>
+        <option value="New York, NY">New York, NY</option>
+      </select>
+
+      <select id="typeFilter">
+        <option value="All">All Types</option>
+        <option value="B2B">B2B</option>
+        <option value="Individual">Individual</option>
+      </select>
+    </section>
+
+    <section class="panel">
+      <h2>Add Buyer from Research</h2>
+      <form id="buyerForm" class="form-grid">
+        <input id="company" type="text" placeholder="Company name" required />
+        <input id="contact" type="text" placeholder="Buyer / CEO name" required />
+        <input id="email" type="email" placeholder="Email address" required />
+        <input id="city" type="text" placeholder="City, State (e.g. Houston, TX)" required />
+        <select id="product">
+          <option value="Singing Bowls">Singing Bowls</option>
+          <option value="Lamps">Lamps</option>
+        </select>
+        <select id="source">
+          <option value="Google Maps">Google Maps</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="ImportYeti">ImportYeti</option>
+        </select>
+        <button type="submit">Save Buyer</button>
+      </form>
+      <p id="msg" class="msg"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Buyer List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Contact</th>
+            <th>Product</th>
+            <th>Location</th>
+            <th>Source</th>
+            <th>Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="buyerRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
